@@ -33,6 +33,8 @@ zstyle ':completion:*' menu select
 
 # ===== Development Environment Configuration =====
 
+export DOCKER_HOST=unix:///run/user/1000/docker.sock
+
 export PYENV_ROOT="$HOME/.pyenv"
 command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
@@ -71,8 +73,6 @@ if [ -f '/home/dredington/google-cloud-sdk/completion.zsh.inc' ]; then
   . '/home/dredington/google-cloud-sdk/completion.zsh.inc'
 fi
 
-export DOCKER_HOST=unix:///var/run/docker.sock
-
 if [[ $(uname -s) == "Darwin" ]]; then
 	export PATH=$PATH:/opt/homebrew/bin
 	eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -94,8 +94,12 @@ if [[ $(basename $SHELL) == "bash" ]]; then
 	autoload -U bashcompinit
 	bashcompinit
 fi
-export DOCKER_HOST=unix:///var/run/docker.sock
-export DOCKER_HOST=unix:///var/run/docker.sock
-export DOCKER_HOST=unix:///var/run/docker.sock
-export DOCKER_HOST=unix:///var/run/docker.sock
 unsetopt correct_all
+export GTK_IM_MODULE=ibus
+
+
+
+. "$HOME/snap/code/217/.local/share/../bin/env"
+
+# aws-vault backend
+export AWS_VAULT_BACKEND=secretservice
